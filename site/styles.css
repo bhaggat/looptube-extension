@@ -1086,14 +1086,99 @@ dialog.lightbox::backdrop {
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding-block: 44px 36px;
+  .nav-inner {
+    padding-block: 10px;
+    padding-inline: 16px;
+    gap: 8px;
   }
   .nav-links {
     gap: 2px;
+    overflow-x: auto;
+    max-inline-size: 100%;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
   .nav-links a {
-    padding: 6px 8px;
-    font-size: 0.84rem;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .wrap {
+    padding-inline: 16px;
+  }
+  .hero {
+    padding-block: 28px 32px;
+  }
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cta-row .btn {
+    inline-size: 100%;
+    justify-content: center;
+  }
+  .hero-meta {
+    gap: 10px 16px;
+    font-size: 0.82rem;
+  }
+  .stage-topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .stage-url {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.72rem;
+  }
+  .stage-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block-end: 4px;
+    scrollbar-width: none;
+  }
+  .stage-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .stage-tab {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+  .shots-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel,
+  .bento-card {
+    padding: 18px;
+  }
+  .shortcut-list li {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cta-banner {
+    padding: 28px 18px;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-links a {
+    margin-inline-start: 0;
+  }
+  .lightbox {
+    max-inline-size: calc(100vw - 20px);
+    max-block-size: 90dvh;
   }
 }
