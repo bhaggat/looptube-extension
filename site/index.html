@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoopTube – YouTube Loop & Section Repeat</title>
+    <meta
+      name="description"
+      content="Loop any YouTube video or A-B section — infinitely or N times. Visual timeline markers, speed control, keyboard shortcuts, and private per-video memory."
+    />
+    <link rel="icon" href="assets/icon-32.png" />
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+      body { margin: 0; background: #0f0f13; color: #f3f4f6; line-height: 1.6; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+      .hero { text-align: center; padding: 40px 0 44px; }
+      .hero img { width: 72px; height: 72px; margin-bottom: 16px; }
+      h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; color: #fff; line-height: 1.15; }
+      .sub { font-size: 1.12rem; color: #9ca3af; max-width: 640px; margin: 0 auto 28px; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+      .btn svg { width: 18px; height: 18px; }
+      .btn-primary { background: #ff3b30; color: #fff; }
+      .btn-soon { background: #27272f; color: #d1d5db; border: 1px solid #3f3f46; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
+      .card { background: #18181f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
+      .card h3 { margin: 0 0 6px; color: #fff; font-size: 1.05rem; }
+      .card p { margin: 0; color: #9ca3af; font-size: 0.94rem; }
+      .gallery { margin: 48px 0 16px; }
+      .gallery-title { font-size: 1.35rem; color: #fff; margin: 0 0 16px; text-align: center; }
+      .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+      .shot { background: #18181f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { padding: 10px 14px; font-size: 0.88rem; color: #d1d5db; }
+      footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #9ca3af; font-size: 0.9rem; }
+      footer a { color: #d1d5db; text-decoration: none; margin-left: 16px; }
+      footer a:hover { color: #ff3b30; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <img src="assets/icon-128.png" alt="LoopTube logo" />
+        <h1>Loop any YouTube video — once, ten times, or forever.</h1>
+        <p class="sub">
+          LoopTube adds a sleek loop button directly inside YouTube’s player controls with A–B timeline markers, repeat counts, 0.25×–2× speed presets, keyboard shortcuts, and private per-video memory.
+        </p>
+        <!-- STORE_CTA -->
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>In-Player Controls</h3>
+          <p>Appears seamlessly in YouTube’s player bar, follows control autohide, and opens a floating panel with a live status pill.</p>
+        </div>
+        <div class="card">
+          <h3>Visual A–B Markers</h3>
+          <p>Drag start and end handles on YouTube’s progress bar, nudge by 0.5s, jump to A, or capture live timestamps with Set A/B here.</p>
+        </div>
+        <div class="card">
+          <h3>Repeats &amp; 0.25×–2× Speed</h3>
+          <p>Loop infinitely or set 1–999 repeats with a live counter and speed presets built for music practice and study.</p>
+        </div>
+        <div class="card">
+          <h3>Saved Loops &amp; Pins</h3>
+          <p>Save your loop and auto-start preference per video locally, pin up to 2 favorites in the popup — 100% private, no account.</p>
+        </div>
+      </section>
+
+      <section class="gallery" aria-label="Extension screenshots">
+        <h2 class="gallery-title">How LoopTube works</h2>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/screenshots/01-in-player-overlay.png" alt="LoopTube in-player loop button and configuration panel inside YouTube" loading="lazy" />
+            <figcaption>1. Open loop controls directly inside YouTube’s player bar.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/02-ab-timeline-markers.png" alt="LoopTube A-B timeline markers on YouTube progress bar" loading="lazy" />
+            <figcaption>2. Drag A &amp; B markers on the progress bar or capture timestamps live.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/03-repeat-counter-and-speed.png" alt="LoopTube repeat counter 2/5 and 0.75x playback speed preset" loading="lazy" />
+            <figcaption>3. Track exact repeat counts (1–999) and practice at 0.25×–2× speed.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/04-saved-loops-memory.png" alt="LoopTube toolbar popup showing pinned favorites and saved loops" loading="lazy" />
+            <figcaption>4. Reopen saved loops per video and pin up to 2 favorites in the popup.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/05-toolbar-badge-popup.png" alt="LoopTube Settings view with keyboard shortcuts and clear history option" loading="lazy" />
+            <figcaption>5. Control playback with keyboard shortcuts and manage local data anytime.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <footer>
+        <span>LoopTube · Free &amp; Open Source</span>
+        <div>
+          <a href="https://github.com/bhaggat/looptube-extension" rel="noopener">GitHub</a>
+          <a href="privacy-policy/">Privacy Policy</a>
+          <a href="support/">Support</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

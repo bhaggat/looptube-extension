@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+site-dist/
+.env
+.env.local
+.env.submit
+*.zip
+test-results/
+playwright-report/
