@@ -18,7 +18,7 @@ KEY FEATURES
 • Visual A-B Section Looping — Switch between Full video and Custom range, drag A and B handles directly on YouTube’s progress bar, nudge timestamps by 0.5s, jump to A, or capture live timestamps with "Set A here" and "Set B here".
 • Infinite or Exact Repeat Counts — Loop endlessly or set an exact repeat count from 1 to 999 times with a live counter in both the player and toolbar badge.
 • Playback Speed Presets — Adjust speed from 0.25x to 2.0x with slider control and one-tap presets (0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x, 2x) for music practice, choreography, and study.
-• Per-Video Memory & Auto-Start — Save your loop configuration per video and optionally auto-start looping whenever you play that video again.
+• Per-Video Memory & Auto-Start — Click Save on any video to remember its loop configuration and automatically start looping the next time you open that video.
 • Toolbar Popup & Pinned Favorites — View active loop status, pin up to 2 favorite videos to the top, reopen saved videos in one click, or clear saved history from Settings.
 • Keyboard Shortcuts — Toggle loops (Alt+L / Option+L), open or close the loop panel (Alt+Shift+L), set A/B markers (Alt+[ and Alt+]), and step repeat counts (Alt+Left / Alt+Right).
 • Ad & Playlist Safe — Automatically pauses loop checks during YouTube ads and restores playback speed cleanly when advancing to the next video in a playlist. Note: YouTube Shorts already loop natively, so LoopTube focuses on standard watch and live videos.
@@ -63,7 +63,7 @@ English (United States)
 
 ### Screenshot Notes
 All 5 screenshots are captured directly from the compiled extension running in Chromium via `npm run assets` (`scripts/store-assets.mjs`):
-1. **01-in-player-overlay.png** — In-player Loop button (`ON` pill) + floating configuration panel (`Active · ∞`, `Full video`, `Playback Speed`, `Auto-start on video play`).
+1. **01-in-player-overlay.png** — In-player Loop button (`ON` pill) + floating configuration panel (`Active · ∞`, `Full video`, `Playback Speed`, `Stop Loop`, `Save`, `Reset`).
 2. **02-ab-timeline-markers.png** — Visual A–B section markers rendered on YouTube's progress bar (`0:12`–`0:38`), dual-handle slider, `0.5s` nudge buttons, `Set A here` / `Set B here`, and `Jump to A`.
 3. **03-repeat-counter-and-speed.png** — Exact repeat count (`N Times` = `5`), live `2/5` badge in player & toolbar, `0.75×` playback speed preset, `Saved` confirmation, and shortcut HUD toast.
 4. **04-saved-loops-memory.png** — Toolbar popup showing active loop card, `Pinned (2/2)` favorites, `Saved Loops` list with currently-playing indicator and hover Pin/Delete actions, and sticky `Stop` / `Configure` controls.

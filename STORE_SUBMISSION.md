@@ -32,7 +32,7 @@ Step-by-step instructions for first-time publishing to the Chrome Web Store, con
    - Open a standard YouTube video (`https://www.youtube.com/watch?v=...`), test the in-player loop button, A–B timeline markers, repeat count, playback speed, `Save`, `Auto-start`, and the toolbar popup (including `Pinned`, `Saved Loops`, and `Settings`).
 
 4. **Ensure the live website, Privacy Policy, and Support URLs resolve**:
-   - In the GitHub repo (`https://github.com/bhaggat/looptube-extension`), go to **Settings → Pages** and set **Source** to **GitHub Actions** (`.github/workflows/pages.yml` builds `site-dist/` and serves `site/CNAME` at `https://looptube.bhaggat.in`).
+   - In the GitHub repo (`https://github.com/bhaggat/looptube-extension`), go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions** (NOT *Deploy from a branch*, which renders `README.md` with Jekyll instead of `site-dist/`). `.github/workflows/pages.yml` builds `site-dist/` and serves `site/CNAME` at `https://looptube.bhaggat.in`.
    - Verify these URLs return `200 OK` before submitting (the CWS review team checks the Privacy Policy URL):
      - `https://looptube.bhaggat.in`
      - `https://looptube.bhaggat.in/privacy-policy/`
@@ -66,7 +66,7 @@ Enter the following exact values (matching `public/manifest.json` and `CHROMEWEB
   • Visual A-B Section Looping — Switch between Full video and Custom range, drag A and B handles directly on YouTube’s progress bar, nudge timestamps by 0.5s, jump to A, or capture live timestamps with "Set A here" and "Set B here".
   • Infinite or Exact Repeat Counts — Loop endlessly or set an exact repeat count from 1 to 999 times with a live counter in both the player and toolbar badge.
   • Playback Speed Presets — Adjust speed from 0.25x to 2.0x with slider control and one-tap presets (0.25x, 0.5x, 0.75x, 1x, 1.25x, 1.5x, 2x) for music practice, choreography, and study.
-  • Per-Video Memory & Auto-Start — Save your loop configuration per video and optionally auto-start looping whenever you play that video again.
+  • Per-Video Memory & Auto-Start — Click Save on any video to remember its loop configuration and automatically start looping the next time you open that video.
   • Toolbar Popup & Pinned Favorites — View active loop status, pin up to 2 favorite videos to the top, reopen saved videos in one click, or clear saved history from Settings.
   • Keyboard Shortcuts — Toggle loops (Alt+L / Option+L), open or close the loop panel (Alt+Shift+L), set A/B markers (Alt+[ and Alt+]), and step repeat counts (Alt+Left / Alt+Right).
   • Ad & Playlist Safe — Automatically pauses loop checks during YouTube ads and restores playback speed cleanly when advancing to the next video in a playlist. Note: YouTube Shorts already loop natively, so LoopTube focuses on standard watch and live videos.

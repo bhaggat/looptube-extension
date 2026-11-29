@@ -12,7 +12,7 @@ A clean, lightweight Chrome extension (Manifest V3) for looping full YouTube vid
 - **Visual A–B section markers**: Drag `A` and `B` handles directly on YouTube's progress bar, nudge start/end by `0.5s`, jump to `A`, or capture live playback timestamps with **Set A here** / **Set B here**.
 - **Infinite or exact repeat count**: Loop infinitely (`∞`) or set `1–999` repeats with a live counter in both the player and extension badge.
 - **Playback speed presets**: Adjust playback speed from `0.25×` to `2.0×` with slider and one-tap presets (`0.25×`, `0.5×`, `0.75×`, `1×`, `1.25×`, `1.5×`, `2×`).
-- **Per-video memory & auto-start**: Save loop settings per video in local browser storage (`chrome.storage.local`) and toggle **Auto-start on video play** per video.
+- **Per-video memory & auto-start**: Click **Save** on any video to store its loop settings locally (`chrome.storage.local`) and automatically start looping the next time you open that video.
 - **Toolbar popup**: View active video status, pin up to 2 favorite videos, manage saved loops, and open Settings for shortcuts or clearing history.
 - **Ad & playlist safe**: Suspends loop boundary checks during YouTube ads and restores playback rate on SPA/playlist transitions.
 
