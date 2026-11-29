@@ -2,15 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- SITE_BASE -->
     <title>Page not found — LoopTube</title>
-    <style>
-      body { font-family: Inter, system-ui, sans-serif; background: #0f0f13; color: #e5e7eb; text-align: center; padding: 80px 20px; }
-      a { color: #ff6b63; }
-    </style>
+    <meta name="theme-color" content="#09090e" />
+    <link rel="icon" href="assets/icon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1>404 — Page not found</h1>
-    <p><a href="./">Return to LoopTube home</a></p>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Primary">
+        <a class="brand" href="./">
+          <img src="assets/icon-32.png" alt="" width="28" height="28" />
+          <span>LoopTube</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#walkthrough">Walkthrough</a></li>
+          <li><a href="support/">Support</a></li>
+          <li><a href="privacy-policy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="not-found">
+        <span class="eyebrow">Error 404</span>
+        <h1>Page not found</h1>
+        <p>
+          The page you’re looking for doesn’t exist or may have moved. Head back to LoopTube home
+          or check the Support page.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./">Return to LoopTube home</a>
+          <a class="btn btn-secondary" href="support/">Support &amp; Shortcuts</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>LoopTube · Free &amp; Open Source</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="https://github.com/bhaggat/looptube-extension" rel="noopener">GitHub</a>
+        <a href="privacy-policy/">Privacy Policy</a>
+        <a href="support/">Support</a>
+      </div>
+    </footer>
   </body>
 </html>

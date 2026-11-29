@@ -3,103 +3,602 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LoopTube – YouTube Loop & Section Repeat</title>
+    <title>LoopTube — YouTube Loop &amp; A–B Section Repeat</title>
     <meta
       name="description"
-      content="Loop any YouTube video or A-B section — infinitely or N times. Visual timeline markers, speed control, keyboard shortcuts, and private per-video memory."
+      content="Loop any YouTube video or A–B section — once, N times, or forever. Visual timeline markers, 0.25×–2× speed presets, keyboard shortcuts, and 100% private local memory."
     />
+    <meta name="theme-color" content="#08080d" />
     <link rel="icon" href="assets/icon-32.png" />
-    <style>
-      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
-      body { margin: 0; background: #0f0f13; color: #f3f4f6; line-height: 1.6; }
-      .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
-      .hero { text-align: center; padding: 40px 0 44px; }
-      .hero img { width: 72px; height: 72px; margin-bottom: 16px; }
-      h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; color: #fff; line-height: 1.15; }
-      .sub { font-size: 1.12rem; color: #9ca3af; max-width: 640px; margin: 0 auto 28px; }
-      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; }
-      .btn svg { width: 18px; height: 18px; }
-      .btn-primary { background: #ff3b30; color: #fff; }
-      .btn-soon { background: #27272f; color: #d1d5db; border: 1px solid #3f3f46; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
-      .card { background: #18181f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px; }
-      .card h3 { margin: 0 0 6px; color: #fff; font-size: 1.05rem; }
-      .card p { margin: 0; color: #9ca3af; font-size: 0.94rem; }
-      .gallery { margin: 48px 0 16px; }
-      .gallery-title { font-size: 1.35rem; color: #fff; margin: 0 0 16px; text-align: center; }
-      .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-      .shot { background: #18181f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
-      .shot img { display: block; width: 100%; height: auto; }
-      .shot figcaption { padding: 10px 14px; font-size: 0.88rem; color: #d1d5db; }
-      footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #9ca3af; font-size: 0.9rem; }
-      footer a { color: #d1d5db; text-decoration: none; margin-left: 16px; }
-      footer a:hover { color: #ff3b30; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Primary">
+        <a class="brand" href="./" aria-current="page">
+          <img src="assets/icon-32.png" alt="" width="28" height="28" />
+          <span>LoopTube</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#walkthrough">Walkthrough</a></li>
+          <li><a href="support/">Support</a></li>
+          <li><a href="privacy-policy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <main class="wrap">
       <section class="hero">
-        <img src="assets/icon-128.png" alt="LoopTube logo" />
-        <h1>Loop any YouTube video — once, ten times, or forever.</h1>
-        <p class="sub">
-          LoopTube adds a sleek loop button directly inside YouTube’s player controls with A–B timeline markers, repeat counts, 0.25×–2× speed presets, keyboard shortcuts, and private per-video memory.
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Free &amp; Open Source · Chrome Extension · 100% Local</span>
+        </div>
+
+        <h1>
+          Loop any YouTube video —
+          <span class="gradient-text">once, ten times, or forever.</span>
+        </h1>
+
+        <p class="hero-sub">
+          LoopTube embeds a sleek loop button right inside YouTube’s player bar with draggable A–B
+          timeline markers, exact repeat counts, 0.25×–2× speed presets, and private per-video memory.
         </p>
-        <!-- STORE_CTA -->
+
+        <div class="cta-row">
+          <!-- STORE_CTA -->
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/bhaggat/looptube-extension"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Zero tracking or accounts
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            0.5s timeline nudging
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 2l4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 014-4h14" />
+              <path d="M7 22l-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 01-4 4H3" />
+            </svg>
+            Infinite or 1–999 repeats
+          </span>
+        </div>
+
+        <div class="stage-shell">
+          <div class="stage-frame">
+            <div class="stage-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="stage-url">youtube.com/watch?v=looptube</div>
+              <button type="button" class="stage-zoom-btn" id="stage-zoom-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+                Expand
+              </button>
+            </div>
+            <div class="stage-viewport">
+              <img
+                id="stage-img"
+                src="assets/screenshots/01-in-player-overlay.png"
+                alt="LoopTube in-player loop button and configuration panel inside YouTube"
+                width="1280"
+                height="800"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="Feature preview">
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            aria-selected="true"
+            data-src="assets/screenshots/01-in-player-overlay.png"
+            data-caption="1. Open loop controls directly inside YouTube’s player bar."
+          >
+            <span class="stage-tab-num">01</span> In-Player Panel
+          </button>
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            data-src="assets/screenshots/02-ab-timeline-markers.png"
+            data-caption="2. Drag A &amp; B markers on the progress bar or capture timestamps live."
+          >
+            <span class="stage-tab-num">02</span> A–B Markers
+          </button>
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            data-src="assets/screenshots/03-repeat-counter-and-speed.png"
+            data-caption="3. Track exact repeat counts (1–999) and practice at 0.25×–2× speed."
+          >
+            <span class="stage-tab-num">03</span> Repeats &amp; Speed
+          </button>
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            data-src="assets/screenshots/04-saved-loops-memory.png"
+            data-caption="4. Reopen saved loops per video and pin up to 2 favorites in the popup."
+          >
+            <span class="stage-tab-num">04</span> Saved Loops
+          </button>
+          <button
+            type="button"
+            class="stage-tab"
+            role="tab"
+            aria-selected="false"
+            data-src="assets/screenshots/05-toolbar-badge-popup.png"
+            data-caption="5. Control playback with keyboard shortcuts and manage local data anytime."
+          >
+            <span class="stage-tab-num">05</span> Shortcuts &amp; Settings
+          </button>
+        </div>
       </section>
 
-      <section class="grid">
-        <div class="card">
-          <h3>In-Player Controls</h3>
-          <p>Appears seamlessly in YouTube’s player bar, follows control autohide, and opens a floating panel with a live status pill.</p>
+      <section id="features" class="section">
+        <div class="section-head">
+          <span class="eyebrow">Built for focus</span>
+          <h2>Everything you need inside YouTube’s player</h2>
+          <p class="section-desc">
+            No cluttered sidebars or separate websites. LoopTube feels like a native part of YouTube.
+          </p>
         </div>
-        <div class="card">
-          <h3>Visual A–B Markers</h3>
-          <p>Drag start and end handles on YouTube’s progress bar, nudge by 0.5s, jump to A, or capture live timestamps with Set A/B here.</p>
-        </div>
-        <div class="card">
-          <h3>Repeats &amp; 0.25×–2× Speed</h3>
-          <p>Loop infinitely or set 1–999 repeats with a live counter and speed presets built for music practice and study.</p>
-        </div>
-        <div class="card">
-          <h3>Saved Loops &amp; Pins</h3>
-          <p>Save your loop and auto-start preference per video locally, pin up to 2 favorites in the popup — 100% private, no account.</p>
+
+        <div class="bento">
+          <article class="bento-card wide">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Native In-Player Controls</h3>
+            <p>
+              Lives directly inside YouTube’s player bar, respects control autohide, and opens a crisp
+              floating panel with a live status pill so you always know what’s looping.
+            </p>
+            <div class="mini-pill" aria-hidden="true">
+              <span class="mini-pill-status">
+                <span class="mini-pill-dot"></span>
+                Looping 0:42 → 1:18
+              </span>
+              <span class="mini-pill-chips">
+                <span>2 / 5</span>
+                <span>0.75×</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bento-card wide">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <circle cx="8" cy="12" r="3" fill="currentColor" />
+                <circle cx="16" cy="12" r="3" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Visual A–B Timeline Markers</h3>
+            <p>
+              Drag start and end handles directly on YouTube’s progress bar, fine-tune with ±0.5s
+              nudges, jump back to A, or capture live timestamps with Set A/B here.
+            </p>
+            <div class="mini-pill" aria-hidden="true">
+              <span style="color: var(--text-muted)">Set A here · −0.5s / +0.5s</span>
+              <span style="color: var(--accent-bright)">36s loop</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 2l4 4-4 4" />
+                <path d="M3 11v-1a4 4 0 014-4h14" />
+                <path d="M7 22l-4-4 4-4" />
+                <path d="M21 13v1a4 4 0 01-4 4H3" />
+              </svg>
+            </div>
+            <h3>Repeats &amp; 0.25×–2× Speed</h3>
+            <p>
+              Loop infinitely or set 1–999 exact repeats with a live counter and quick speed presets
+              built for music practice and study.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+              </svg>
+            </div>
+            <h3>Saved Loops &amp; Pins</h3>
+            <p>
+              Automatically remembers your A–B section and auto-start preference per video, and lets
+              you pin up to 2 favorite videos in the popup.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>100% Private &amp; Local</h3>
+            <p>
+              No accounts, no analytics, no external servers. Everything stays in your browser’s local
+              extension storage and can be cleared anytime.
+            </p>
+          </article>
         </div>
       </section>
 
-      <section class="gallery" aria-label="Extension screenshots">
-        <h2 class="gallery-title">How LoopTube works</h2>
-        <div class="shots">
-          <figure class="shot">
-            <img src="assets/screenshots/01-in-player-overlay.png" alt="LoopTube in-player loop button and configuration panel inside YouTube" loading="lazy" />
-            <figcaption>1. Open loop controls directly inside YouTube’s player bar.</figcaption>
+      <section id="walkthrough" class="section">
+        <div class="section-head">
+          <span class="eyebrow">Walkthrough</span>
+          <h2>How LoopTube works</h2>
+          <p class="section-desc">
+            Click any screenshot to inspect it in full detail.
+          </p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/screenshots/01-in-player-overlay.png"
+              data-lightbox-caption="1. Open loop controls directly inside YouTube’s player bar."
+              aria-label="Enlarge screenshot: Open loop controls directly inside YouTube's player bar"
+            >
+              <img
+                src="assets/screenshots/01-in-player-overlay.png"
+                alt="LoopTube in-player loop button and configuration panel inside YouTube"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              <strong>1. In-player overlay:</strong> Open loop controls directly inside YouTube’s player bar.
+            </figcaption>
           </figure>
-          <figure class="shot">
-            <img src="assets/screenshots/02-ab-timeline-markers.png" alt="LoopTube A-B timeline markers on YouTube progress bar" loading="lazy" />
-            <figcaption>2. Drag A &amp; B markers on the progress bar or capture timestamps live.</figcaption>
+
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/screenshots/02-ab-timeline-markers.png"
+              data-lightbox-caption="2. Drag A &amp; B markers on the progress bar or capture timestamps live."
+              aria-label="Enlarge screenshot: Drag A and B markers on the progress bar"
+            >
+              <img
+                src="assets/screenshots/02-ab-timeline-markers.png"
+                alt="LoopTube A-B timeline markers on YouTube progress bar"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              <strong>2. Visual A–B markers:</strong> Drag handles on the progress bar or capture timestamps live.
+            </figcaption>
           </figure>
-          <figure class="shot">
-            <img src="assets/screenshots/03-repeat-counter-and-speed.png" alt="LoopTube repeat counter 2/5 and 0.75x playback speed preset" loading="lazy" />
-            <figcaption>3. Track exact repeat counts (1–999) and practice at 0.25×–2× speed.</figcaption>
+
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/screenshots/03-repeat-counter-and-speed.png"
+              data-lightbox-caption="3. Track exact repeat counts (1–999) and practice at 0.25×–2× speed."
+              aria-label="Enlarge screenshot: Track repeat counts and playback speed"
+            >
+              <img
+                src="assets/screenshots/03-repeat-counter-and-speed.png"
+                alt="LoopTube repeat counter 2/5 and 0.75x playback speed preset"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              <strong>3. Repeats &amp; speed:</strong> Track exact repeat counts (1–999) and practice at 0.25×–2×.
+            </figcaption>
           </figure>
-          <figure class="shot">
-            <img src="assets/screenshots/04-saved-loops-memory.png" alt="LoopTube toolbar popup showing pinned favorites and saved loops" loading="lazy" />
-            <figcaption>4. Reopen saved loops per video and pin up to 2 favorites in the popup.</figcaption>
+
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/screenshots/04-saved-loops-memory.png"
+              data-lightbox-caption="4. Reopen saved loops per video and pin up to 2 favorites in the popup."
+              aria-label="Enlarge screenshot: Reopen saved loops and pin favorites"
+            >
+              <img
+                src="assets/screenshots/04-saved-loops-memory.png"
+                alt="LoopTube toolbar popup showing pinned favorites and saved loops"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              <strong>4. Saved loops:</strong> Reopen per-video loops and pin up to 2 favorites in the popup.
+            </figcaption>
           </figure>
-          <figure class="shot">
-            <img src="assets/screenshots/05-toolbar-badge-popup.png" alt="LoopTube Settings view with keyboard shortcuts and clear history option" loading="lazy" />
-            <figcaption>5. Control playback with keyboard shortcuts and manage local data anytime.</figcaption>
+
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/screenshots/05-toolbar-badge-popup.png"
+              data-lightbox-caption="5. Control playback with keyboard shortcuts and manage local data anytime."
+              aria-label="Enlarge screenshot: Keyboard shortcuts and local data settings"
+            >
+              <img
+                src="assets/screenshots/05-toolbar-badge-popup.png"
+                alt="LoopTube Settings view with keyboard shortcuts and clear history option"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>
+              <strong>5. Shortcuts &amp; settings:</strong> Control playback hands-free and manage local data anytime.
+            </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="shortcuts" class="section">
+        <div class="split-grid">
+          <div class="panel">
+            <span class="eyebrow">Workflow</span>
+            <h3>Built for practice &amp; deep focus</h3>
+            <p class="panel-lead">
+              Designed for anyone who replays parts of videos without wanting to reach for the mouse.
+            </p>
+            <ul class="usecase-list">
+              <li>
+                <span class="usecase-badge" aria-hidden="true">🎸</span>
+                <div>
+                  <strong>Musicians &amp; dancers</strong>
+                  <span>Isolate tricky solos or choreography at 0.5× or 0.75× speed until it clicks.</span>
+                </div>
+              </li>
+              <li>
+                <span class="usecase-badge" aria-hidden="true">🗣️</span>
+                <div>
+                  <strong>Language learners</strong>
+                  <span>Shadow native pronunciation 5 or 10 times on repeat with exact A–B bounds.</span>
+                </div>
+              </li>
+              <li>
+                <span class="usecase-badge" aria-hidden="true">💻</span>
+                <div>
+                  <strong>Students &amp; developers</strong>
+                  <span>Replay dense tutorial segments or lecture explanations automatically.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <span class="eyebrow">Hands-free</span>
+            <h3>Keyboard shortcuts</h3>
+            <p class="panel-lead">
+              On macOS, <strong>Alt</strong> maps to <strong>Option (⌥)</strong> (shown inside Settings).
+            </p>
+            <ul class="shortcut-list">
+              <li>
+                <span class="shortcut-desc">Toggle loop ON / OFF</span>
+                <kbd>Alt + L</kbd>
+              </li>
+              <li>
+                <span class="shortcut-desc">Open / close configuration panel</span>
+                <kbd>Alt + Shift + L</kbd>
+              </li>
+              <li>
+                <span class="shortcut-desc">Set A (loop start) to current time</span>
+                <kbd>Alt + [</kbd>
+              </li>
+              <li>
+                <span class="shortcut-desc">Set B (loop end) to current time</span>
+                <kbd>Alt + ]</kbd>
+              </li>
+              <li>
+                <span class="shortcut-desc">Increase / decrease repeat count</span>
+                <kbd>Alt + → / ←</kbd>
+              </li>
+              <li>
+                <span class="shortcut-desc">Close configuration panel</span>
+                <kbd>Esc</kbd>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-label="Frequently asked questions">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="faq">
+            <summary>Which YouTube pages does LoopTube work on?</summary>
+            <p class="faq-body">
+              LoopTube works on standard YouTube watch pages (<code>/watch</code>) and live video pages
+              (<code>/live/</code>). YouTube Shorts already loop natively, so LoopTube stays out of the way there.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>Does LoopTube collect any data or require an account?</summary>
+            <p class="faq-body">
+              No. LoopTube has zero analytics, tracking scripts, ads, or external servers. All saved loops,
+              pinned favorites, and settings are stored locally in Chrome via <code>chrome.storage.local</code>.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>Can I save different A–B loops for different videos?</summary>
+            <p class="faq-body">
+              Yes! LoopTube remembers your A–B timestamps and auto-start preference per video, and lets you
+              pin up to 2 favorites in the toolbar popup for one-click access.
+            </p>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>Why does LoopTube request YouTube and storage permissions?</summary>
+            <p class="faq-body">
+              Permissions are strictly limited to <code>storage</code>, <code>activeTab</code>, and
+              <code>https://www.youtube.com/*</code> — solely to render the in-player loop UI on YouTube and
+              show your active tab’s loop state in the toolbar popup.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <h2>Ready to master any section?</h2>
+        <p>
+          Install LoopTube for free — open source, lightweight, and built directly into YouTube’s player.
+        </p>
+        <div class="cta-row" style="margin-block-end: 0;">
+          <!-- STORE_CTA -->
+          <a class="btn btn-secondary" href="support/">Support &amp; Shortcuts</a>
         </div>
       </section>
 
       <footer>
         <span>LoopTube · Free &amp; Open Source</span>
-        <div>
+        <div class="footer-links">
+          <a href="./" aria-current="page">Home</a>
           <a href="https://github.com/bhaggat/looptube-extension" rel="noopener">GitHub</a>
           <a href="privacy-policy/">Privacy Policy</a>
           <a href="support/">Support</a>
         </div>
       </footer>
     </main>
+
+    <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-head">
+        <p id="lightbox-caption" class="lightbox-title"></p>
+        <form method="dialog">
+          <button type="submit" class="lightbox-close" value="close" aria-label="Close preview">×</button>
+        </form>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    </dialog>
+
+    <script>
+      (() => {
+        const stageImg = document.getElementById('stage-img');
+        const stageZoomBtn = document.getElementById('stage-zoom-btn');
+        const tabs = Array.from(document.querySelectorAll('.stage-tab'));
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        let activeCaption = tabs[0]?.dataset.caption ?? '';
+
+        function openLightbox(src, alt, caption) {
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          lightboxCaption.textContent = caption;
+          lightbox.showModal();
+        }
+
+        for (const tab of tabs) {
+          tab.addEventListener('click', () => {
+            for (const other of tabs) other.setAttribute('aria-selected', 'false');
+            tab.setAttribute('aria-selected', 'true');
+            stageImg.src = tab.dataset.src;
+            stageImg.alt = tab.dataset.caption;
+            activeCaption = tab.dataset.caption;
+          });
+        }
+
+        stageImg.addEventListener('click', () => {
+          openLightbox(stageImg.src, stageImg.alt, activeCaption);
+        });
+
+        stageZoomBtn.addEventListener('click', () => {
+          openLightbox(stageImg.src, stageImg.alt, activeCaption);
+        });
+
+        for (const trigger of document.querySelectorAll('.shot-trigger')) {
+          trigger.addEventListener('click', () => {
+            const img = trigger.querySelector('img');
+            openLightbox(
+              trigger.dataset.lightboxSrc,
+              img?.alt ?? '',
+              trigger.dataset.lightboxCaption ?? '',
+            );
+          });
+        }
+
+        lightbox.addEventListener('close', () => {
+          lightbox.returnValue = '';
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const outside = (e) => {
+            const r = lightbox.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          lightbox.addEventListener('pointerdown', (e) => {
+            pressedOutside = outside(e);
+          });
+          lightbox.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e)) lightbox.close();
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -3,31 +3,144 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Support — LoopTube</title>
-    <style>
-      body { font-family: Inter, system-ui, sans-serif; background: #0f0f13; color: #e5e7eb; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.7; }
-      h1, h2 { color: #fff; }
-      a { color: #ff6b63; }
-    </style>
+    <title>Support &amp; Shortcuts — LoopTube</title>
+    <meta
+      name="description"
+      content="Keyboard shortcuts, compatibility notes, and support resources for the LoopTube YouTube A-B loop Chrome extension."
+    />
+    <meta name="theme-color" content="#09090e" />
+    <link rel="icon" href="../assets/icon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <h1>Support &amp; Shortcuts</h1>
-    <h2>Keyboard Shortcuts</h2>
-    <p>On macOS, <strong>Alt</strong> corresponds to <strong>Option (⌥)</strong> (shown automatically inside the extension popup Settings).</p>
-    <ul>
-      <li><strong>Alt + L</strong> — Toggle loop ON / OFF</li>
-      <li><strong>Alt + Shift + L</strong> — Open / close in-player configuration overlay</li>
-      <li><strong>Alt + [</strong> — Set A (loop start) to current playback time</li>
-      <li><strong>Alt + ]</strong> — Set B (loop end) to current playback time</li>
-      <li><strong>Alt + → / ←</strong> — Increase / decrease repeat count</li>
-      <li><strong>Esc</strong> — Close in-player configuration overlay</li>
-    </ul>
-    <h2>Notes</h2>
-    <ul>
-      <li>LoopTube works on standard YouTube watch (<code>/watch</code>) and live (<code>/live/</code>) video pages. YouTube Shorts already loop natively.</li>
-      <li>You can pin up to 2 favorite saved videos in the toolbar popup and clear all saved history from the Settings gear icon.</li>
-    </ul>
-    <p>Need help or found a bug? Email <a href="mailto:dhruvbhagat98@gmail.com">dhruvbhagat98@gmail.com</a> or <a href="https://github.com/bhaggat/looptube-extension/issues" rel="noopener">open an issue on GitHub</a>.</p>
-    <p><a href="../">← Back to LoopTube</a></p>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Primary">
+        <a class="brand" href="../">
+          <img src="../assets/icon-32.png" alt="" width="28" height="28" />
+          <span>LoopTube</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#walkthrough">Walkthrough</a></li>
+          <li><a href="./" aria-current="page">Support</a></li>
+          <li><a href="../privacy-policy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrap wrap-narrow">
+      <section class="page-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Support</span>
+        </nav>
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Help Center · Shortcuts · Troubleshooting</span>
+        </div>
+        <h1>Support &amp; Shortcuts</h1>
+        <p class="page-hero-sub">
+          Everything you need to control LoopTube with your keyboard, understand supported YouTube
+          pages, or reach out for help.
+        </p>
+      </section>
+
+      <div class="stack-grid">
+        <section class="panel" aria-labelledby="shortcuts-heading">
+          <span class="eyebrow">Keyboard Reference</span>
+          <h2 id="shortcuts-heading">Keyboard Shortcuts</h2>
+          <p class="panel-lead">
+            On macOS, <strong>Alt</strong> corresponds to <strong>Option (⌥)</strong> (shown
+            automatically inside the extension popup Settings).
+          </p>
+          <ul class="shortcut-list">
+            <li>
+              <span class="shortcut-desc">Toggle loop ON / OFF</span>
+              <kbd>Alt + L</kbd>
+            </li>
+            <li>
+              <span class="shortcut-desc">Open / close in-player configuration overlay</span>
+              <kbd>Alt + Shift + L</kbd>
+            </li>
+            <li>
+              <span class="shortcut-desc">Set A (loop start) to current playback time</span>
+              <kbd>Alt + [</kbd>
+            </li>
+            <li>
+              <span class="shortcut-desc">Set B (loop end) to current playback time</span>
+              <kbd>Alt + ]</kbd>
+            </li>
+            <li>
+              <span class="shortcut-desc">Increase / decrease repeat count</span>
+              <kbd>Alt + → / ←</kbd>
+            </li>
+            <li>
+              <span class="shortcut-desc">Close in-player configuration overlay</span>
+              <kbd>Esc</kbd>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="notes-heading">
+          <span class="eyebrow">Compatibility</span>
+          <h2 id="notes-heading">Good to know</h2>
+          <ul class="panel-list">
+            <li>
+              LoopTube works on standard YouTube watch (<code>/watch</code>) and live
+              (<code>/live/</code>) video pages. YouTube Shorts already loop natively.
+            </li>
+            <li>
+              You can pin up to <strong>2 favorite saved videos</strong> in the toolbar popup and
+              clear all saved history anytime from the <strong>Settings</strong> gear icon.
+            </li>
+            <li>
+              All loop configurations stay 100% local in your browser — read our
+              <a href="../privacy-policy/" style="color: var(--accent-bright)">Privacy Policy</a>
+              for details.
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="contact-heading">
+          <span class="eyebrow">Get in touch</span>
+          <h2 id="contact-heading">Need help or found a bug?</h2>
+          <p class="panel-lead">
+            Reach out by email or open an issue on GitHub — bug reports and feature suggestions are
+            always welcome.
+          </p>
+          <div class="cta-row cta-row-start">
+            <a class="btn btn-primary" href="mailto:dhruvbhagat98@gmail.com">
+              Email Support
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/bhaggat/looptube-extension/issues"
+              rel="noopener"
+            >
+              Open GitHub Issue
+            </a>
+            <a class="btn btn-secondary" href="../">← Back to Home</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>LoopTube · Free &amp; Open Source</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="https://github.com/bhaggat/looptube-extension" rel="noopener">GitHub</a>
+        <a href="../privacy-policy/">Privacy Policy</a>
+        <a href="./" aria-current="page">Support</a>
+      </div>
+    </footer>
   </body>
 </html>
