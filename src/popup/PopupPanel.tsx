@@ -546,7 +546,7 @@ export const PopupPanel: React.FC = () => {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Illustration showing how to open LoopTube in the YouTube player and turn on Auto-start on video play"
+            aria-label="Illustration showing how to open LoopTube in the YouTube player and click Save to auto-start loops"
           >
             {/* Background card */}
             <rect width="328" height="148" rx="8" fill="#1B1B22" />
@@ -589,7 +589,7 @@ export const PopupPanel: React.FC = () => {
               strokeLinejoin="round"
             />
 
-            {/* Right side: Mini LoopTube overlay panel with Auto-start ON */}
+            {/* Right side: Mini LoopTube overlay panel with Save button */}
             <rect x="172" y="14" width="144" height="120" rx="7" fill="#141418" stroke="rgba(255,255,255,0.14)" />
             {/* Step 2 badge */}
             <circle cx="184" cy="28" r="8" fill="#FF3B30" />
@@ -597,30 +597,27 @@ export const PopupPanel: React.FC = () => {
               2
             </text>
             <text x="197" y="31" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">
-              Enable Autoplay
+              Save your loop
             </text>
 
-            {/* Playback Options label */}
-            <text x="182" y="52" fill="#9CA3AF" fontSize="8" fontWeight="700" letterSpacing="0.5" fontFamily="system-ui, sans-serif">
-              PLAYBACK OPTIONS
-            </text>
+            {/* Loop settings preview bars */}
+            <rect x="180" y="45" width="128" height="18" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" />
+            <rect x="186" y="52" width="46" height="4" rx="2" fill="rgba(255,255,255,0.28)" />
+            <rect x="274" y="52" width="26" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
 
-            {/* Auto-start toggle row */}
-            <rect x="180" y="59" width="128" height="44" rx="6" fill="rgba(255,59,48,0.1)" stroke="rgba(255,59,48,0.4)" />
-            <text x="187" y="75" fill="#FFFFFF" fontSize="9.5" fontWeight="600" fontFamily="system-ui, sans-serif">
-              Auto-start
+            {/* Highlighted Save button row */}
+            <rect x="180" y="71" width="76" height="28" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.14)" />
+            <text x="218" y="88" textAnchor="middle" fill="#D1D5DB" fontSize="9" fontWeight="600" fontFamily="system-ui, sans-serif">
+              Start Loop
             </text>
-            <text x="187" y="88" fill="#9CA3AF" fontSize="8" fontFamily="system-ui, sans-serif">
-              on video play
+            <rect x="261" y="71" width="47" height="28" rx="6" fill="rgba(255,59,48,0.18)" stroke="#FF3B30" strokeWidth="1.2" />
+            <text x="284.5" y="88" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">
+              Save
             </text>
-
-            {/* Toggle switch ON */}
-            <rect x="272" y="72" width="28" height="16" rx="8" fill="#FF3B30" />
-            <circle cx="292" cy="80" r="6" fill="#FFFFFF" />
 
             {/* Helper caption inside card */}
             <text x="244" y="121" textAnchor="middle" fill="#9CA3AF" fontSize="8.5" fontFamily="system-ui, sans-serif">
-              Loops automatically on play
+              Auto-loops on next video open
             </text>
 
             {/* Bottom left shortcut pill */}
@@ -631,8 +628,8 @@ export const PopupPanel: React.FC = () => {
           </svg>
           <div className="pp-empty-title">No saved videos yet</div>
           <div className="pp-empty-desc">
-            Open any YouTube video, click the <strong>Loop</strong> icon in the player bar, and toggle on{' '}
-            <strong>Auto-start on video play</strong> to enable autoplay.
+            Open any YouTube video, click the <strong>Loop</strong> icon in the player bar, and click{' '}
+            <strong>Save</strong> to automatically loop it next time you open the video.
           </div>
         </div>
       )}

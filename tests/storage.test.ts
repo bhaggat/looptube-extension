@@ -84,13 +84,13 @@ describe('storage helpers', () => {
   });
 
   it('formats summaries and detects customization', () => {
-    expect(DEFAULT_LOOP_CONFIG.autoStart).toBe(true);
+    expect(DEFAULT_LOOP_CONFIG.autoStart).toBe(false);
     expect(isConfigCustomized(DEFAULT_LOOP_CONFIG)).toBe(false);
     expect(
       isConfigCustomized({ ...DEFAULT_LOOP_CONFIG, mode: 'section', startTime: 10, endTime: 20 }),
     ).toBe(true);
     expect(
-      isConfigCustomized({ ...DEFAULT_LOOP_CONFIG, autoStart: false }),
+      isConfigCustomized({ ...DEFAULT_LOOP_CONFIG, autoStart: true }),
     ).toBe(true);
     expect(
       formatLoopSummary({

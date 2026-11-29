@@ -88,6 +88,7 @@ const LoopTubeApp: React.FC = () => {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [savedLoops, setSavedLoops] = useState<SavedLoop[]>([]);
+  const savedLoopsRef = useRef<SavedLoop[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const hasAutoStartedRef = useRef(false);
@@ -112,9 +113,9 @@ const LoopTubeApp: React.FC = () => {
 
   const tryAutoStart = useCallback(() => {
     if (isNavigatingRef.current || hasAutoStartedRef.current || isPlayerShowingAd()) return;
+    if (savedLoopsRef.current.length === 0) return;
     const engine = engineRef.current;
     const current = engine.getConfig();
-    if (!current.autoStart) return;
     const video = getMainVideo();
     if (video && !video.paused && !video.ended && video.readyState >= 2) {
       hasAutoStartedRef.current = true;
@@ -172,6 +173,7 @@ const LoopTubeApp: React.FC = () => {
         navFallbackTimerRef.current = null;
       }
       isNavigatingRef.current = false;
+      savedLoopsRef.current = [];
       setSavedLoops([]);
       engine.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
       sendBadgeUpdate(false, false, '');
@@ -203,30 +205,33 @@ const LoopTubeApp: React.FC = () => {
 
     if (typeof chrome !== 'undefined' && chrome.storage?.local) {
       clearLegacyLocalStorage();
+      savedLoopsRef.current = [];
       setSavedLoops([]);
       engine.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
 
       loadVideoLoopDataEntryAsync(videoId).then(({ data: remote, exists }) => {
         if (cancelled) return;
         hasStoredEntryRef.current = exists;
+        savedLoopsRef.current = remote.savedLoops;
         setSavedLoops(remote.savedLoops);
         const remoteConfig = resolveInitialConfig(remote);
         engine.setConfig(remoteConfig, { resetCounter: true, skipBoundsClamp: true });
         loadedVideoIdRef.current = videoId;
         setLoadedVideoId(videoId);
-        if (remoteConfig.autoStart) {
+        if (remote.savedLoops.length > 0) {
           tryAutoStart();
         }
       });
     } else {
       const data = loadVideoLoopData(videoId);
       hasStoredEntryRef.current = isConfigCustomized(data.lastConfig) || data.savedLoops.length > 0;
+      savedLoopsRef.current = data.savedLoops;
       setSavedLoops(data.savedLoops);
       const initialConfig = resolveInitialConfig(data);
       engine.setConfig(initialConfig, { resetCounter: true, skipBoundsClamp: true });
       loadedVideoIdRef.current = videoId;
       setLoadedVideoId(videoId);
-      if (initialConfig.autoStart) {
+      if (data.savedLoops.length > 0) {
         tryAutoStart();
       }
     }
@@ -236,9 +241,9 @@ const LoopTubeApp: React.FC = () => {
     };
   }, [videoId, tryAutoStart]);
 
-  // Auto-start loop when video begins playing (per-video setting)
+  // Auto-start loop when video begins playing (only for saved loops)
   useEffect(() => {
-    if (!videoId || loadedVideoId !== videoId || !config.autoStart || hasAutoStartedRef.current) return;
+    if (!videoId || loadedVideoId !== videoId || savedLoops.length === 0 || hasAutoStartedRef.current) return;
     const video = getMainVideo();
     if (!video) return;
 
@@ -252,7 +257,7 @@ const LoopTubeApp: React.FC = () => {
       video.removeEventListener('playing', onReadyOrPlaying);
       video.removeEventListener('canplay', onReadyOrPlaying);
     };
-  }, [videoId, loadedVideoId, config.autoStart, playerContainer, tryAutoStart]);
+  }, [videoId, loadedVideoId, savedLoops.length, playerContainer, tryAutoStart]);
 
   // Re-sync LoopEngine and auto-start when YouTube finishes an ad on #movie_player
   useEffect(() => {
@@ -394,6 +399,7 @@ const LoopTubeApp: React.FC = () => {
       if (clearedAll || deletedCurrent) {
         hasStoredEntryRef.current = false;
         quotaWarnedRef.current = false;
+        savedLoopsRef.current = [];
         setSavedLoops([]);
         engineRef.current.stop();
         engineRef.current.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
@@ -550,7 +556,7 @@ const LoopTubeApp: React.FC = () => {
         videoId,
         title: getVideoTitle(),
         savedLoops: updatedLoops,
-        lastConfig: current,
+        lastConfig: { ...current, autoStart: true },
         updatedAt: Date.now(),
       },
       () => {
@@ -562,6 +568,8 @@ const LoopTubeApp: React.FC = () => {
     if (saved) {
       quotaWarnedRef.current = false;
       hasStoredEntryRef.current = true;
+      hasAutoStartedRef.current = true;
+      savedLoopsRef.current = updatedLoops;
       setSavedLoops(updatedLoops);
       showToast(hadSaved ? 'Saved loop updated' : 'Loop saved');
       return true;
@@ -629,6 +637,7 @@ const LoopTubeApp: React.FC = () => {
           clearAllLoopData();
           hasStoredEntryRef.current = false;
           quotaWarnedRef.current = false;
+          savedLoopsRef.current = [];
           setSavedLoops([]);
           engine.stop();
           engine.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
@@ -639,6 +648,7 @@ const LoopTubeApp: React.FC = () => {
           if (videoId && message.videoId === videoId) {
             hasStoredEntryRef.current = false;
             quotaWarnedRef.current = false;
+            savedLoopsRef.current = [];
             setSavedLoops([]);
             engine.stop();
             engine.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
@@ -703,6 +713,7 @@ const LoopTubeApp: React.FC = () => {
             onStop={() => engineRef.current.stop()}
             onReset={() => {
               engineRef.current.stop();
+              savedLoopsRef.current = [];
               setSavedLoops([]);
               engineRef.current.setConfig({ ...DEFAULT_LOOP_CONFIG }, { resetCounter: true, skipBoundsClamp: true });
             }}

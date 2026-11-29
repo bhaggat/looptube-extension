@@ -534,29 +534,6 @@ export const LoopOverlay: React.FC<LoopOverlayProps> = ({
           ))}
         </div>
       </div>
-
-      {/* Per-video Auto-start */}
-      <div className="lt-section" data-testid="looptube-autostart-section">
-        <div className="lt-section-label">
-          <span>Playback Options</span>
-        </div>
-        <div className="lt-toggle-row">
-          <div className="lt-toggle-text">
-            <span className="lt-toggle-title">Auto-start on video play</span>
-            <span className="lt-toggle-desc">Automatically start loop for this video</span>
-          </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={Boolean(config.autoStart)}
-            aria-label="Auto-start on video play"
-            className={`lt-switch ${config.autoStart ? 'is-on' : ''}`}
-            onClick={() => onUpdateConfig({ autoStart: !config.autoStart })}
-          >
-            <span className="lt-switch-thumb" />
-          </button>
-        </div>
-      </div>
       </div>
 
       {/* Inline reset confirmation */}

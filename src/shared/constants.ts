@@ -19,7 +19,7 @@ export const DEFAULT_LOOP_CONFIG: LoopConfig = {
   infinite: true,
   repeatCount: 3,
   speed: 1,
-  autoStart: true,
+  autoStart: false,
 };
 
 export const SPEED_MIN = 0.25;

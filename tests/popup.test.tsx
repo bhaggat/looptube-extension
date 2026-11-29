@@ -18,11 +18,11 @@ describe('PopupPanel empty state', () => {
     expect(guide).toBeInTheDocument();
     expect(
       screen.getByRole('img', {
-        name: /how to open looptube in the youtube player and turn on auto-start/i,
+        name: /how to open looptube in the youtube player and click save to auto-start loops/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText('No saved videos yet')).toBeInTheDocument();
-    expect(screen.getByText(/Auto-start on video play/i)).toBeInTheDocument();
+    expect(screen.getByText(/automatically loop it next time you open the video/i)).toBeInTheDocument();
   });
 
   it('hides the autoplay guide placeholder when saved recent videos exist', async () => {

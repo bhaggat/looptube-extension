@@ -49,11 +49,9 @@ describe('LoopOverlay UI', () => {
     // Playback Speed is in its own section
     expect(screen.getByTestId('looptube-speed-section')).toBeInTheDocument();
 
-    // Auto-start per-video toggle (enabled by default)
-    const autoStartSwitch = screen.getByRole('switch', { name: 'Auto-start on video play' });
-    expect(autoStartSwitch).toHaveAttribute('aria-checked', 'true');
-    fireEvent.click(autoStartSwitch);
-    expect(onUpdateConfig).toHaveBeenCalledWith({ autoStart: false });
+    // Auto-start toggle section is removed (auto-start is exclusive to Save)
+    expect(screen.queryByTestId('looptube-autostart-section')).not.toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Auto-start on video play' })).not.toBeInTheDocument();
   });
 
   it('hides repeat count when infinite mode is selected', () => {
